@@ -1,51 +1,76 @@
 # 析论 · 观点溯源论证图谱助手
 
-析论把群聊与会议记录整理成可追溯、可编辑的论证图谱。用户可以导入截图或粘贴文字，核对发言内容，查看主张、论据、反驳及其原话，最后导出图谱或报告。
+析论是一款帮助用户梳理群聊和会议讨论逻辑的 Web 应用。导入聊天截图或粘贴讨论文字后，可以核对发言、查看观点之间的关系，并从图谱节点回到对应原话。
 
-## 本地运行
+## 使用流程
 
-准备 Python 3.12 和 Node.js 22 或更高版本。以下命令适用于 Linux 和 macOS，在仓库根目录执行：
+| 步骤 | 在网页上怎么做 |
+| --- | --- |
+| 导入讨论 | 上传一张长图或多张按时间顺序排列的截图，也可粘贴文字。文字建议每行使用“发言人：内容”的格式。 |
+| 核对消息 | 检查自动编号的消息，可修改发言人和内容，也可删除无关消息。 |
+| 查看图谱 | 按议题查看主张、论据、隐含假设和反驳，以及支持、直接反驳和攻击前提三类关系。可查看节点对应的原话、确认隐含假设，并编辑节点和连线。 |
+| 导出结果 | 将当前图谱导出为 PNG，或通过浏览器打印将报告保存为 PDF。 |
+
+**先体验演示。** 在侧栏点「首页」，再点「体验内置案例」。内置图谱无需 Key，可查看原话、编辑和导出。
+
+**分析自己的讨论。** 在「模型设置」填写个人 API Key、视觉模型名和文本模型名，点击「保存并启用正式功能」。视觉模型负责截图识别，文本模型负责论证分析。粘贴文字时，消息解析和核对在浏览器完成，点击「开始分析」后才请求文本模型。
+
+图谱中的「存疑」「前提存疑」等状态反映当前图谱里的支撑和反驳关系，供讨论复核。AI 推断的隐含假设需要人工确认。
+
+## 本地启动
+
+安装 **Python 3.12** 和 **Node.js 22 或更高版本**。在 VS Code 打开项目文件夹，然后在包含 `run.py` 的项目根目录运行对应系统的命令。
+
+### Windows · PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm.cmd --prefix web ci
+npm.cmd --prefix web run build
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe run.py --live
+```
+
+### Linux、macOS 或 WSL
 
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 npm --prefix web ci
 npm --prefix web run build
-cp .env.example .env
+[ -f .env ] || cp .env.example .env
 .venv/bin/python run.py --live
 ```
 
-浏览器访问 `http://127.0.0.1:4173`。进入「首页」即可体验内置案例。需要处理自己的记录时，在「模型设置」填写个人 API Key、视觉模型名和文本模型名，然后选择截图或粘贴讨论文字。截图或讨论文字会在正式请求时发送给模型平台。
+启动后访问 <http://127.0.0.1:4173>。下次可直接执行各自代码块的最后一行。修改 TypeScript 后需再次执行前端构建命令。
 
-`.env.example` 预设华为云模型接口。服务端通过 `LLM_BASE_URL` 配置平台地址。浏览器把访客凭据随相应请求发送给后端，后端转发给该平台。系统按访客配置使用模型，关闭服务端模型结果缓存。可在「模型设置」清除当前标签页的凭据。
+## 模型设置与数据
 
-只想查看内置演示时，也可跳过复制 `.env.example`，执行 `.venv/bin/python run.py --mock`。该启动模式的后端只返回配套的固定用例，浏览器内置演示可直接使用。
+- `.env` 中的 `LLM_BASE_URL` 由站点维护者配置，[配置模板](.env.example)预设华为云模型服务。用户在网页中填写该平台可用的个人 API Key 和两个模型名。
+- Key 保存在当前浏览器标签页的会话中，可点击「清除我的 Key」。每次正式请求使用该访客的凭据，服务端关闭模型结果缓存。
+- 截图和讨论文字会随正式请求转发至模型平台。消息和图谱可保存在当前浏览器中，以便刷新后继续编辑。
 
-## 代码位置
+## 开发与测试
 
-| 文件或目录 | 用途 |
+| 位置 | 职责 |
 | --- | --- |
-| `A_server/app/`、`A_server/prompts/` | 截图识别、论证分析、模型调用与输出校验 |
-| `web/src/` | 消息编号、图谱规则、本地编辑和导出所用的数据 |
-| `web/交互原型.html`、`web/sw.js` | 页面交互和演示页面的离线资源 |
-| `integration/main.py`、`run.py` | 将网页和后端 API 放在同一个服务中 |
-| `demo/` 和各模块的 `fixtures/` | 内置演示和自动化测试所用样例 |
+| [模型接口和提示词](A_server/) | 截图识别、论证分析和模型输出校验 |
+| [图谱逻辑](web/src/) | 消息编号、相邻截图重叠消息合并、图谱编辑和状态计算 |
+| [浏览器界面](web/) | 导入、核对、图谱展示、模型设置和报告导出 |
+| [集成服务](integration/) | 在同一站点提供网页及 API |
+| [演示素材](demo/) | 人工编写的示例讨论和截图 |
 
-启动后可访问 `/docs` 查看 API 文档。截图提交到 `POST /api/recognize`，返回发言人与消息文字。前端给消息编号后，将消息列表提交到 `POST /api/analyze`，得到议题、论证节点、关系和闲聊消息编号。正式模式的两个端点都接收 `X-Model-API-Key`、`X-Vision-Model` 和 `X-Text-Model` 请求头。
+运行后可在 `/docs` 查看 API。主要入口是 `POST /api/recognize` 和 `POST /api/analyze`。
 
-## 测试
+在 Linux、macOS 或 WSL 上完成安装和构建后，可在项目根目录运行以下测试。浏览器测试会启动本地 Mock 服务。
 
 ```bash
 .venv/bin/python -m pip install -r requirements-dev.txt
-npm --prefix web run build
 .venv/bin/python -m pytest A_server/tests integration/tests
 cd web
 npx playwright install chromium
 npm test
 ```
-
-前端测试覆盖 TypeScript 类型、图谱规则、浏览器交互和截图到图谱的固定案例流程。测试用合成凭据和本地 Mock 服务，不产生模型费用。
-
-## 发布
 
 公开发布前由项目团队确认授权范围并补充 `LICENSE`。
