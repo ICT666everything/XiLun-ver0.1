@@ -1,0 +1,15 @@
+[
+  {"speaker": "张三", "text": "我觉得后端直接用去年那套 Flask 框架就行，省事"},
+  {"speaker": "张三", "text": "去年那个项目就是用它跑通的，代码都还在"},
+  {"speaker": "李四", "text": "但今年学校换了华为云，去年的部署脚本跑不通了"},
+  {"speaker": "王五", "text": "哈哈哈"},
+  {"speaker": "王五", "text": "脚本改一下就行，我昨天试过，半小时就改好了"},
+  {"speaker": "李四", "text": "另外 Flask 做异步不方便，我们要调大模型接口，一个请求要等很久"},
+  {"speaker": "我", "text": "那用 FastAPI 吧，它原生支持异步"},
+  {"speaker": "王五", "text": "FastAPI 文档也很全，我之前用过"},
+  {"speaker": "李四", "text": "同意"},
+  {"speaker": "李四", "text": "前端我觉得用 Vue，大家都学过"},
+  {"speaker": "王五", "text": "我没学过 Vue，只会 React"},
+  {"speaker": "我", "text": "分工的话我负责后端吧"},
+  {"speaker": "王五", "text": "收到"}
+]

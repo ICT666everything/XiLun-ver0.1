@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>B 模块接口测试台</title>
+<style>body{max-width:900px;margin:40px auto;font:16px/1.7 'Microsoft YaHei',sans-serif}button{padding:10px;margin:5px}pre{white-space:pre-wrap;background:#f3f5f4;padding:20px}</style>
+<h1>B 模块接口测试台</h1><p>与主页面共用 TS 编译模块；测试台不写入主页面的本地存储。默认后端是固定 Mock，不评估 AI 准确率。</p>
+<button id="load">1. 加载示例消息</button><button id="analyze">2. 请求 Mock 分析</button><button id="confirm">3. 确认假设 u3</button>
+<p>截图预处理测试：<input type="file" id="images" accept="image/*" multiple></p><pre id="output">等待操作</pre>
+<script type="module">
+import { ArgumentGraphStore, createAnalysisApi } from './dist/b_argument_graph.js';
+const fixture = await (await fetch('./fixtures/b_argument_graph_example.json')).json();
+const store = new ArgumentGraphStore(createAnalysisApi(''), {storage:null}); window.testStore = store;
+const output = document.querySelector('#output');
+function show(extra='') { output.textContent = extra + '\n' + JSON.stringify({ messages: store.messages, counts: store.counts, report: store.buildReport() }, null, 2); }
+document.querySelector('#load').onclick = () => { store.setMessages(fixture.messages); show('已加载示例消息'); };
+document.querySelector('#analyze').onclick = async () => { try { await store.runAnalysis(); show('Mock 分析完成'); } catch (e) { output.textContent=e.message; } };
+document.querySelector('#confirm').onclick = () => { store.confirmAssumption('u3'); show('已确认假设'); };
+document.querySelector('#images').onchange = async e => { try { await store.recognizeImages([...e.target.files], (done,total)=>output.textContent='识别进度 '+done+'/'+total); show('Mock 识别完成（固定消息）'); } catch(e) { output.textContent=e.message; } };
+</script></html>

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "messages": [
+    {
+      "id": "m1",
+      "speaker": "张三",
+      "text": "我觉得应该用方案二",
+      "imageIndex": 0
+    },
+    {
+      "id": "m2",
+      "speaker": "李四",
+      "text": "方案二去年确实跑通过",
+      "imageIndex": 0
+    },
+    {
+      "id": "m3",
+      "speaker": "王五",
+      "text": "今年换了云平台，去年的环境不能直接复用",
+      "imageIndex": 1
+    },
+    {
+      "id": "m4",
+      "speaker": "张三",
+      "text": "那这个前提需要重新验证",
+      "imageIndex": 1
+    }
+  ],
+  "analysis": {
+    "topics": [
+      {
+        "id": "t1",
+        "title": "技术路线选择"
+      }
+    ],
+    "units": [
+      {
+        "id": "u1",
+        "topicId": "t1",
+        "type": "claim",
+        "text": "应该采用方案二",
+        "speaker": "张三",
+        "messageIds": ["m1"],
+        "origin": "ai",
+        "inferred": false,
+        "confirmed": true
+      },
+      {
+        "id": "u2",
+        "topicId": "t1",
+        "type": "evidence",
+        "text": "方案二去年运行通过",
+        "speaker": "李四",
+        "messageIds": ["m2"],
+        "origin": "ai",
+        "inferred": false,
+        "confirmed": true
+      },
+      {
+        "id": "u3",
+        "topicId": "t1",
+        "type": "assumption",
+        "text": "去年的运行环境今年仍然可以复用",
+        "speaker": "张三",
+        "messageIds": [],
+        "origin": "ai",
+        "inferred": true,
+        "confirmed": false
+      },
+      {
+        "id": "u4",
+        "topicId": "t1",
+        "type": "rebuttal",
+        "text": "今年换了云平台，去年的环境不能直接复用",
+        "speaker": "王五",
+        "messageIds": ["m3"],
+        "origin": "ai",
+        "inferred": false,
+        "confirmed": true
+      }
+    ],
+    "relations": [
+      {
+        "id": "r1",
+        "from": "u2",
+        "to": "u1",
+        "type": "support"
+      },
+      {
+        "id": "r2",
+        "from": "u3",
+        "to": "u1",
+        "type": "support"
+      },
+      {
+        "id": "r3",
+        "from": "u4",
+        "to": "u3",
+        "type": "undermine"
+      }
+    ],
+    "chatterMessageIds": ["m4"]
+  },
+  "contract": {
+    "unitTypes": ["claim", "evidence", "assumption", "rebuttal"],
+    "relationTypes": ["support", "attack", "undermine"],
+    "relationRules": {
+      "support": {
+        "from": ["evidence", "assumption", "claim"],
+        "to": ["claim", "rebuttal"]
+      },
+      "attack": {
+        "from": ["rebuttal"],
+        "to": ["claim", "rebuttal"]
+      },
+      "undermine": {
+        "from": ["rebuttal"],
+        "to": ["evidence", "assumption"]
+      }
+    },
+    "invariants": [
+      "关系两端必须属于同一 topic",
+      "关系不能自环",
+      "同一 from/to 最多一条关系",
+      "messageIds 只能引用 messages 中存在的 id",
+      "inferred 为 true 的 assumption 初始 confirmed 必须为 false"
+    ]
+  }
+}

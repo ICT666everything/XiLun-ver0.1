@@ -1,0 +1,35 @@
+{
+  "topics": [
+    {"id": "t1", "title": "后端技术选型"},
+    {"id": "t2", "title": "前端与分工"}
+  ],
+  "units": [
+    {"id": "u1", "topicId": "t1", "type": "claim", "text": "后端沿用去年的 Flask 框架", "speaker": "张三", "messageIds": ["m1"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u2", "topicId": "t1", "type": "evidence", "text": "去年项目用 Flask 跑通过，代码还在", "speaker": "张三", "messageIds": ["m2"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u3", "topicId": "t1", "type": "assumption", "text": "去年的代码和部署环境今年仍然可用", "speaker": "张三", "messageIds": [], "origin": "ai", "inferred": true, "confirmed": false},
+    {"id": "u4", "topicId": "t1", "type": "rebuttal", "text": "今年换了华为云，去年的部署脚本跑不通", "speaker": "李四", "messageIds": ["m3"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u5", "topicId": "t1", "type": "rebuttal", "text": "部署脚本改一下就能用，实测半小时改好", "speaker": "王五", "messageIds": ["m5"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u6", "topicId": "t1", "type": "rebuttal", "text": "Flask 做异步不方便，不适合本项目", "speaker": "李四", "messageIds": ["m6"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u7", "topicId": "t1", "type": "evidence", "text": "项目要调用大模型接口，单个请求耗时很长", "speaker": "李四", "messageIds": ["m6"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u8", "topicId": "t1", "type": "claim", "text": "后端改用 FastAPI", "speaker": "我", "messageIds": ["m7"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u9", "topicId": "t1", "type": "evidence", "text": "FastAPI 原生支持异步", "speaker": "我", "messageIds": ["m7"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u10", "topicId": "t1", "type": "evidence", "text": "FastAPI 文档齐全，有成员用过", "speaker": "王五", "messageIds": ["m8"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u11", "topicId": "t2", "type": "claim", "text": "前端使用 Vue", "speaker": "李四", "messageIds": ["m10"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u12", "topicId": "t2", "type": "evidence", "text": "团队成员都学过 Vue", "speaker": "李四", "messageIds": ["m10"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u13", "topicId": "t2", "type": "rebuttal", "text": "王五没学过 Vue，只会 React", "speaker": "王五", "messageIds": ["m11"], "origin": "ai", "inferred": false, "confirmed": true},
+    {"id": "u14", "topicId": "t2", "type": "claim", "text": "由我负责后端开发", "speaker": "我", "messageIds": ["m12"], "origin": "ai", "inferred": false, "confirmed": true}
+  ],
+  "relations": [
+    {"id": "r1", "from": "u2", "to": "u1", "type": "support"},
+    {"id": "r2", "from": "u3", "to": "u1", "type": "support"},
+    {"id": "r3", "from": "u4", "to": "u3", "type": "undermine"},
+    {"id": "r4", "from": "u5", "to": "u4", "type": "attack"},
+    {"id": "r5", "from": "u6", "to": "u1", "type": "attack"},
+    {"id": "r6", "from": "u7", "to": "u6", "type": "support"},
+    {"id": "r7", "from": "u9", "to": "u8", "type": "support"},
+    {"id": "r8", "from": "u10", "to": "u8", "type": "support"},
+    {"id": "r9", "from": "u12", "to": "u11", "type": "support"},
+    {"id": "r10", "from": "u13", "to": "u12", "type": "undermine"}
+  ],
+  "chatterMessageIds": ["m4", "m9", "m13"]
+}
